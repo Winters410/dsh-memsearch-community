@@ -12,6 +12,18 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.2.2 — capture actually runs**
+
+DSH's `Session` class exposes its log through `snapshotEvents()`, `ownEvents()`
+and `eventAt()`; it has no `events` property. The upstream capture handler
+guarded on `session.events`, so the guard was always false and **no turn was ever
+journaled** on current DSH releases — journals only ever contained hand-written
+test entries.
+
+The plugin now reads the log through `snapshotEvents()` with fallbacks to
+`ownEvents()` and the legacy `events` array, so capture works on both current
+and older builds.
+
 **0.2.1 — capture the real prompt**
 
 DeepSeek Harness delivers injected context as ordinary `user/message` events:
