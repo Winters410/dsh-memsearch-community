@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Memory search",
+    "description": "Journals every turn to a local markdown file, indexes it with the memsearch CLI, and lets the agent recall earlier sessions.",
+    "detail": "docs/DETAIL.md"
+  }
+}

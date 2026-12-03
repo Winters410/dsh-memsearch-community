@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Memory search">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b3a67"/>
+      <stop offset="1" stop-color="#1b2440"/>
+    </linearGradient>
+    <linearGradient id="page" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dfe6f5"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="26" fill="url(#bg)"/>
+  <rect x="30" y="26" width="52" height="70" rx="7" fill="url(#page)"/>
+  <rect x="30" y="26" width="9" height="70" rx="4.5" fill="#8fa6d8"/>
+  <g stroke="#8fa6d8" stroke-width="4" stroke-linecap="round">
+    <line x1="48" y1="44" x2="72" y2="44"/>
+    <line x1="48" y1="57" x2="72" y2="57"/>
+    <line x1="48" y1="70" x2="64" y2="70"/>
+  </g>
+  <circle cx="83" cy="80" r="19" fill="none" stroke="#ffd166" stroke-width="8"/>
+  <line x1="96" y1="93" x2="110" y2="107" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+</svg>

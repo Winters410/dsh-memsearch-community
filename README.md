@@ -1,0 +1,100 @@
+# dsh-memsearch-community
+
+Automatic, local, cross-session memory for **DeepSeek Harness**.
+
+Every finished turn is appended to a daily markdown journal, the journal is
+indexed into a local vector store, and the agent can then recall earlier
+sessions with semantic search. Nothing leaves the machine: embeddings are
+computed locally with ONNX.
+
+> This is an **unofficial community fork** of `dsh-memsearch` (upstream 0.1.7,
+> MIT). It is not affiliated with the upstream author or with DeepSeek.
+
+## What it does
+
+| Behaviour | Detail |
+| --- | --- |
+| Journal capture | After each turn, appends the user prompt and the final assistant reply to `~/.memsearch/memory/YYYY-MM-DD.md` |
+| Auto indexing | Runs `memsearch index` in the background so the next turn can search the previous one |
+| Session status | Injects one short status line at the start of a session (version, embedding provider, journal path, number of past journal files) |
+| Graceful degradation | Without the `memsearch` CLI it still writes the journal, and skips indexing instead of failing |
+
+It does **not** push memories into the model's context automatically. It gives
+the agent a searchable store; the agent (or you) decides when to query it.
+
+## Requirements
+
+- DeepSeek Harness `0.2.x`
+- Node.js >= 18 (provided by DSH)
+- Optional but recommended: the [`memsearch`](https://pypi.org/project/memsearch/) CLI on `PATH` for indexing and search.
+  Without it, journaling works and recall does not.
+
+```bash
+pip install memsearch     # or pipx install memsearch
+memsearch --version
+```
+
+## Install
+
+### From a published package
+
+Ask the agent, or use **Plugins → Add plugin** and give the package name:
+
+```
+dsh-memsearch-community
+```
+
+The agent-side equivalent is `plugin_manager` with `action: install_bundle`
+and the package name as `target`.
+
+### From a local checkout
+
+A local install links the directory instead of copying it, and a linked
+directory does **not** get its dependencies installed. Install them once
+inside the checkout first, otherwise activation fails with
+`Cannot find package '@deepseek-ai/schemastery'`:
+
+```bash
+cd dsh-memsearch-community
+npm install --omit=dev     # installs the plugin's deps and peer deps locally
+```
+
+Then install the directory:
+
+```
+plugin_manager → install_bundle → target: /absolute/path/to/dsh-memsearch-community
+```
+
+Then start a new session. The first message of the session shows the memory
+status line when the plugin is live.
+
+## Configuration
+
+The bundle inserts one row, `memsearch-community`. Its configuration:
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `enabled` | `true` | Master switch |
+| `memoryDir` | `""` | Journal directory. Empty = `$MEMSEARCH_DIR/memory`, else `~/.memsearch/memory` |
+| `collection` | `""` | Milvus collection name. Empty = the CLI's configured default |
+| `injectSessionStatus` | `true` | Inject the status line at session start |
+| `capture` | `true` | Append a journal entry after each turn |
+| `captureMinPromptLength` | `10` | Skip turns whose user prompt is shorter than this |
+| `maxCaptureChars` | `8000` | Per-field cap on the captured text |
+| `summarizePlugin` | `""` | Optional CLI summarize plugin id |
+| `indexAfterCapture` | `true` | Run `memsearch index` after each capture |
+
+## Limitations
+
+- Only the **final** assistant reply is stored; tool calls and intermediate
+  steps are not. Use `memsearch transcript` for those.
+- Prompts shorter than `captureMinPromptLength` are not journaled.
+- Indexing is asynchronous, so a turn may be searchable a moment after it ends.
+- Search returns similarity-ranked chunks, not chronological order. "What was
+  the *first* document I sent?" needs the journal file or the session logs.
+- If `dsh-memsearch` (upstream) is also enabled, both plugins capture and the
+  journal receives duplicate entries. Enable only one.
+
+## Licence
+
+MIT. See [LICENSE](LICENSE). Portions derived from `dsh-memsearch` 0.1.7.

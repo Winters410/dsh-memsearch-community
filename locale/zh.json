@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "记忆检索",
+    "description": "把每一轮对话写进本地日记，用 memsearch 建向量索引，让 agent 能回忆以前的会话。",
+    "detail": "docs/DETAIL.md"
+  }
+}

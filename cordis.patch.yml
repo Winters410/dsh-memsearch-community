@@ -1,0 +1,8 @@
+- insert:
+    - id: memsearch-community
+      name: dsh-memsearch-community
+      config:
+        enabled: true
+        injectSessionStatus: true
+        capture: true
+        indexAfterCapture: true
