@@ -10,6 +10,28 @@ computed locally with ONNX.
 > This is an **unofficial community fork** of `dsh-memsearch` (upstream 0.1.7,
 > MIT). It is not affiliated with the upstream author or with DeepSeek.
 
+## Changes from upstream
+
+**0.2.1 — capture the real prompt**
+
+DeepSeek Harness delivers injected context as ordinary `user/message` events:
+`runtime-context`, `time-context`, `skill-catalog`, `model-selection` and the
+plugin's own status line. Upstream skipped only `source.kind === "plugin"`, so
+every journal entry began with harness boilerplate such as
+`Time sampled while preparing turn 3, step 1: …` instead of what the user
+actually asked.
+
+The extractor now accepts only `source.kind === "user"` (plus messages that
+carry no source at all), rejects text that still looks like an injected block,
+and pairs the prompt with the final assistant reply that follows it.
+
+**0.2.0 — installable bundle**
+
+Packaged as a DSH bundle: `dsh.bundle.patch`, locale metadata, an icon, and a
+detail document, so the plugin installs by package name instead of a hand-edited
+profile patch. Also: Windows `PATH` handling, and graceful degradation when the
+`memsearch` CLI is missing.
+
 ## What it does
 
 | Behaviour | Detail |
