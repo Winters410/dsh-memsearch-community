@@ -12,6 +12,15 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.2.3 — keep reply headings out of the journal structure**
+
+The journal uses `### HH:MM` lines as separators and `memsearch index` splits
+markdown on headings. An assistant reply containing `### Something` therefore
+looked like a new journal entry with a heading where the timestamp belongs,
+fragmenting one exchange into several phantom entries. Captured text now escapes
+leading `#` characters (`\###` renders as `###`), so only the plugin's own
+timestamp lines remain headings.
+
 **0.2.2 — capture actually runs**
 
 DSH's `Session` class exposes its log through `snapshotEvents()`, `ownEvents()`
