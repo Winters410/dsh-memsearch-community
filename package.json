@@ -1,6 +1,6 @@
 {
   "name": "dsh-memsearch-community",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Automatic local memory for DeepSeek Harness: per-day conversation archive by session title, semantic search index, first-run setup prompts, optional history import.",
   "type": "module",
   "main": "lib/index.js",
