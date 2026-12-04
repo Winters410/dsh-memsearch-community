@@ -12,6 +12,20 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.3.5 — one file per session, and renames never overwrite**
+
+Two sessions can share a title on the same day. They used to append into a
+single file, and a rename could even replace another session's file — on Windows
+`rename` overwrites silently, which destroyed data. Names are now claimed per
+session (`周报.txt`, `周报 (2).txt`), a rename picks a free name, and an existing
+target aborts the rename instead of clobbering it.
+
+**0.3.4 — escape timestamp-like lines in archived text**
+
+A reply that quoted a line such as `[2026.12.04 09:00]` looked like a turn
+boundary and split one exchange into several when the archive was parsed.
+Captured text now escapes a leading timestamp.
+
 **0.3.3 — no duplicate rows from continuation turns**
 
 A continuation turn (goal round, steered re-run) ends without a new user
