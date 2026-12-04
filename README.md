@@ -12,6 +12,16 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.3.2 — edge cases found in review**
+
+- A state file that is valid JSON but lacks `flags`/`sessions` crashed plugin
+  startup (`state.flags.dataRootAsked` on undefined). The state is normalised on
+  load, so hand-edited or older files no longer break activation.
+- Windows dialogs now run from a BOM-prefixed `.ps1` instead of `-Command`, so
+  Chinese text reaches the native message box intact.
+- Installing the CLI no longer blocks the first turn: `pip install` runs in the
+  background and the result is logged.
+
 **0.3.1 — robust home directory and CLI detection**
 
 - Launchers can hand the process a mojibake `USERPROFILE`, which pointed the
