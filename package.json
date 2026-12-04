@@ -1,7 +1,7 @@
 {
   "name": "dsh-memsearch-community",
-  "version": "0.2.3",
-  "description": "Automatic local semantic memory for DeepSeek Harness: journals every turn, indexes it with memsearch, and lets the agent recall earlier sessions. Community fork that captures only genuine user prompts.",
+  "version": "0.3.0",
+  "description": "Automatic local memory for DeepSeek Harness: per-day conversation archive by session title, semantic search index, first-run setup prompts, optional history import.",
   "type": "module",
   "main": "lib/index.js",
   "exports": {

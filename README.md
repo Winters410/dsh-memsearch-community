@@ -12,6 +12,25 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.3.0 — first-run setup, per-day archive, history import**
+
+- **Setup prompts.** On first run the plugin asks three things with native
+  desktop dialogs (WinForms / AppleScript / zenity): where the archive should
+  live, whether to install the optional `memsearch` CLI, and whether to import
+  conversations from before installation. Cancelled or unavailable dialogs fall
+  back to the configuration fields in Settings → Plugins.
+- **Per-day archive.** Every captured turn is also written to
+  `<dataRoot>/<YYYY.MM.DD>/<session title>.txt`, one file per session, appended
+  with a timestamp header. Renaming a session in DSH renames its file.
+- **Retention prompt.** Once the archive holds more than `retentionDays`
+  (default 60) day folders, the plugin asks once whether to open the folder for
+  cleanup.
+- **History import.** Reads `~/.dsh/sessions/**/session.v4.jsonl.zstd`,
+  decompresses them, pairs each real prompt with its final answer, and writes
+  them into the same day folders in chronological order.
+- The searchable markdown journal in `~/.memsearch/memory` is still written, so
+  semantic search keeps working exactly as before.
+
 **0.2.3 — keep reply headings out of the journal structure**
 
 The journal uses `### HH:MM` lines as separators and `memsearch index` splits

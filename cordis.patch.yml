@@ -6,3 +6,8 @@
         injectSessionStatus: true
         capture: true
         indexAfterCapture: true
+        askDataRoot: true
+        offerCliInstall: true
+        autoInstallCli: false
+        importHistory: ask
+        retentionDays: 60
