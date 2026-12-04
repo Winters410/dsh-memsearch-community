@@ -12,6 +12,16 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.3.1 — robust home directory and CLI detection**
+
+- Launchers can hand the process a mojibake `USERPROFILE`, which pointed the
+  archive at a path like `C:\Users\??\Documents\...` that does not exist. The
+  plugin now prefers the first home candidate that is a real directory, and a
+  folder chosen in the picker is persisted and reused on the next start.
+- CLI detection also scans known install locations (`pip install --user`
+  Scripts, `%APPDATA%\Python\Python3xx\Scripts`, DSH's bundled runtime) instead
+  of relying on the inherited `PATH`, which did not always contain them.
+
 **0.3.0 — first-run setup, per-day archive, history import**
 
 - **Setup prompts.** On first run the plugin asks three things with native
