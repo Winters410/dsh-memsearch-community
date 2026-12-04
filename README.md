@@ -12,6 +12,18 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.3.3 — no duplicate rows from continuation turns**
+
+A continuation turn (goal round, steered re-run) ends without a new user
+message, but the assistant reply has a fresh event sequence. The old guard only
+compared that sequence, so every continuation journaled the *same* prompt again.
+Capture now tracks the user-message sequence too and skips a turn whose prompt
+has not changed.
+
+Also: a missing CLI is re-checked once a minute instead of staying cached until
+the process restarts, and opening the archive folder no longer reports a false
+failure on Windows.
+
 **0.3.2 — edge cases found in review**
 
 - A state file that is valid JSON but lacks `flags`/`sessions` crashed plugin
