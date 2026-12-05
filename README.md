@@ -1,5 +1,8 @@
 # dsh-memsearch-community
 
+[![npm version](https://img.shields.io/npm/v/dsh-memsearch-community.svg)](https://www.npmjs.com/package/dsh-memsearch-community)
+[![license](https://img.shields.io/npm/l/dsh-memsearch-community.svg)](LICENSE)
+
 Automatic, local, cross-session memory for **DeepSeek Harness**.
 
 Every finished turn is appended to a daily markdown journal, the journal is
@@ -11,6 +14,17 @@ computed locally with ONNX.
 > MIT). It is not affiliated with the upstream author or with DeepSeek.
 
 ## Changes from upstream
+
+**0.4.0 — one folder per session, numbered volumes**
+
+The archive is now `root/<YYYY.MM.DD>/<session title>/<session title>.txt`. When a
+file reaches `maxFileSizeKB` (default 512) the next turn continues in
+`<session title>（2）.txt`, then `（3）`, and so on; readers walk the day folder,
+the title folder, and every `.txt` in it. Renaming a session in DSH renames the
+folder and all of its volumes. Archives written by earlier versions
+(`<day>/<title>.txt`) are migrated into the new layout on first start.
+
+A version badge was added to the top of this README.
 
 **0.3.5 — one file per session, and renames never overwrite**
 
@@ -123,9 +137,12 @@ profile patch. Also: Windows `PATH` handling, and graceful degradation when the
 | Behaviour | Detail |
 | --- | --- |
 | Journal capture | After each turn, appends the user prompt and the final assistant reply to `~/.memsearch/memory/YYYY-MM-DD.md` |
+| Session archive | Also writes `<root>/<YYYY.MM.DD>/<session title>/<session title>.txt`, continuing in `（2）`, `（3）` volumes when a file reaches `maxFileSizeKB` |
 | Auto indexing | Runs `memsearch index` in the background so the next turn can search the previous one |
 | Session status | Injects one short status line at the start of a session (version, embedding provider, journal path, number of past journal files) |
 | Graceful degradation | Without the `memsearch` CLI it still writes the journal, and skips indexing instead of failing |
+
+Reading the archive walks `root → day folder → title folder → every .txt volume`.
 
 It does **not** push memories into the model's context automatically. It gives
 the agent a searchable store; the agent (or you) decides when to query it.

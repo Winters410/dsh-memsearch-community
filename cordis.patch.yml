@@ -1,4 +1,4 @@
-- insert:
+﻿- insert:
     - id: memsearch-community
       name: dsh-memsearch-community
       config:
@@ -11,3 +11,4 @@
         autoInstallCli: false
         importHistory: ask
         retentionDays: 60
+        maxFileSizeKB: 512
