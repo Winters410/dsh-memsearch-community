@@ -15,6 +15,15 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.5.1 — existing archives are renumbered automatically**
+
+Archives written before 0.5.0 named every day's file after the title, so a
+session spanning three days had three identical names. On first start the plugin
+now discovers the days of each recorded session, renames the files to the
+day-numbered scheme (`标题`, `标题（2）`, `标题（3）`), and adds the retrieval hint
+to the continuations. It runs once, never overwrites an existing file, and is a
+no-op afterwards.
+
 **0.5.0 — day numbering, overflow volumes and retrieval hints**
 
 A session that spans several days keeps counting instead of restarting:
