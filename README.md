@@ -15,6 +15,24 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.5.0 — day numbering, overflow volumes and retrieval hints**
+
+A session that spans several days keeps counting instead of restarting:
+
+| File | Meaning |
+| --- | --- |
+| `标题.txt` | day 1 |
+| `标题（2）.txt` | day 2 |
+| `标题（3）.txt` | day 3 |
+
+Inside one day, a file that reaches `maxFileSizeKB` opens an overflow volume
+numbered from 1 within that day: `标题（1.1）.txt`, `标题（1.2）.txt` for day 1 and
+`标题（2.1）.txt` for day 2.
+
+Every continuation file now starts with a retrieval hint: read the session's
+first file, then follow the date/volume order. Renaming a session renames its
+folder on **every** day it spans, and a rename never lands on an occupied folder.
+
 **0.4.1 — sessions never share a folder**
 
 Two sessions with the same title used to share one folder, so renaming one moved
