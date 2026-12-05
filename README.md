@@ -15,6 +15,16 @@ computed locally with ONNX.
 
 ## Changes from upstream
 
+**0.4.1 — sessions never share a folder**
+
+Two sessions with the same title used to share one folder, so renaming one moved
+the other session's transcript into its own directory. A folder is now claimed per
+session (`周报`, `周报（2）`), and the ownership map also understands state files
+written by 0.4.0 that only recorded a file path.
+
+Also fixes the volume helper reading the wrong directory when a session folder was
+disambiguated.
+
 **0.4.0 — one folder per session, numbered volumes**
 
 The archive is now `root/<YYYY.MM.DD>/<session title>/<session title>.txt`. When a
